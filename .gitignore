@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.env/
+.venv/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Data and model artifacts
+outputs/
+checkpoints/
+logs/
+
+# IDE configs
+.vscode/
+.idea/

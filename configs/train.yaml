@@ -1,0 +1,53 @@
+# TacRoller 训练默认配置（Hydra 示例）
+defaults:
+  - _self_
+
+seed: 42
+device: cuda
+resume: null
+
+# 数据相关参数
+# root: 数据集根目录（可以通过命令行 --data.root=/path/override 覆盖）
+data:
+  root: data/tacroller
+  obs_horizon: 8
+  action_horizon: 1
+  normalize: true
+
+# DataLoader 设置
+train:
+  batch_size: 32
+  epochs: 200
+  shuffle: true
+  num_workers: 4
+  amp: true
+  grad_clip: 1.0
+  log_interval: 50
+  ckpt_interval: 5
+
+# 模型超参数（具体字段待模型实现补全）
+model:
+  name: tacroller_diffusion
+  hidden_dim: 512
+  n_layers: 8
+  horizon: 16
+
+# 优化器配置
+optim:
+  type: adamw
+  lr: 1.0e-4
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+
+# 余弦退火调度器示例
+scheduler:
+  type: cosine
+  t_max: 200
+  eta_min: 1.0e-6
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
